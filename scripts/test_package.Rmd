@@ -1,0 +1,50 @@
+```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
+# 1) Go to package root
+setwd("/Users/jorgeandresjolahernandez/Desktop/Curvatura/curvature_package")
+
+# 2) Create and prioritize a user library
+dir.create("~/Rlibs", showWarnings = FALSE, recursive = TRUE)
+.libPaths(c("~/Rlibs", .libPaths()))
+.libPaths()   # verify ~/Rlibs is first
+
+devtools::install("/Users/jorgeandresjolahernandez/Desktop/Curvatura/curvature_package", lib = "~/Rlibs")
+
+```
+
+
+```{r}
+# 4) Load from that same lib
+library(Dcurvature, lib.loc = "~/Rlibs")
+
+# 5) Verify exported functions exist
+ls("package:Dcurvature")
+```
+```{r}
+.libPaths(c("~/Rlibs", .libPaths()))
+library(Dcurvature)
+run_curvature_app()
+load_example_data()
+```
+```{r}
+library(ggplot2)
+x=c(1,2,3,5)
+y=c(1,3,3.5,3)
+data_example=data.frame(x,y)
+
+ggplot(data_example, aes(x = x, y = y)) +
+  geom_point() +
+  geom_line() +
+  theme_minimal()
+
+```
+```{r}
+library(Dcurvature)
+x=c(1,2,3,5)
+y=c(1,3,3.5,3)
+data_example=data.frame(x,y)
+curvature(as.matrix(data_example))
+```
+
+
+
+

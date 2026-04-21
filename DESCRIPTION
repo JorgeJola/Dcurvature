@@ -1,0 +1,19 @@
+Package: Dcurvature
+Type: Package
+Title: Discrete Curvature with Shiny Explorer
+Version: 0.0.3
+Authors@R:
+    person("Your", "Jorge Jola", email = "jjolaher@purdue.edu", role = c("aut", "cre"))
+Description: Discrete curvature along a 2D polyline via C++/Rcpp, with a Shiny
+    app for PCA elbow selection (KMO, explained variance, curvature-based m*).
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports:
+    Rcpp,
+    shiny,
+    ggplot2,
+    readxl,
+    psych
+LinkingTo:
+    Rcpp
+SystemRequirements: C++11
