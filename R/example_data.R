@@ -6,6 +6,10 @@
 #'   Default is the first sheet.
 #' @param ... Optional arguments passed to \code{\link[readxl]{read_excel}}.
 #' @return A data frame.
+#'
+#' @examples
+#' x <- load_example_data()
+#' head(x)
 #' @export
 load_example_data <- function(sheet = NULL, ...) {
   path <- system.file("extdata", "data.xlsx", package = "Dcurvature")

@@ -1,0 +1,9 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^scripts$
+^app$
+^data$
+^Dcurvature\.Rcheck$
+^.*\.tar\.gz$
+^\.DS_Store$
+^LICENSE\.md$

@@ -7,11 +7,18 @@
 #'
 #' @param ... Optional arguments passed to \code{\link[shiny]{runApp}} (e.g.
 #'   \code{port}, \code{launch.browser}, \code{host}).
+#' @param .runApp Internal app runner used for testing. Defaults to
+#'   \code{\link[shiny]{runApp}}.
 #'
 #' @return Invisibly returns the result of \code{shiny::runApp}. Called for its
 #'   side effect of starting a Shiny app.
+#'
+#' @examples
+#' if (interactive()) {
+#'   run_curvature_app()
+#' }
 #' @export
-run_curvature_app <- function(...) {
+run_curvature_app <- function(..., .runApp = shiny::runApp) {
   app_dir <- system.file("app", package = "Dcurvature")
   if (app_dir == "" || !file.exists(file.path(app_dir, "app.R"))) {
     stop(
@@ -19,5 +26,5 @@ run_curvature_app <- function(...) {
       call. = FALSE
     )
   }
-  shiny::runApp(app_dir, ...)
+  .runApp(app_dir, ...)
 }

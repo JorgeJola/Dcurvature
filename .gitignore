@@ -1,0 +1,6 @@
+src/*.o
+src/*.so
+*.tar.gz
+*.Rcheck/
+.DS_Store
+.Rproj.user/

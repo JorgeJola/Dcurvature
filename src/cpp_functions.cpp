@@ -27,6 +27,7 @@ static double area_tri(const double x1, const double y1, const double x2, const 
   return 0.5 * std::abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2));
 }
 
+// [[Rcpp::export]]
 Rcpp::NumericVector curvature(const Rcpp::NumericMatrix& data) {
   if (data.ncol() < 2) {
     Rcpp::stop("Input data must have at least two columns (x, y).");
