@@ -1,7 +1,7 @@
 Package: Dcurvature
 Type: Package
 Title: Discrete Curvature with 'shiny' Explorer
-Version: 0.0.3
+Version: 0.0.4
 Authors@R:
     c(
       person("Aquiles", "Darghan", email = "aqedarghanco@unal.edu.co", role = "aut"),

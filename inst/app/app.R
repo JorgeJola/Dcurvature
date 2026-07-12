@@ -17,33 +17,23 @@ norm_range <- function(x, upper) {
 }
 
 mstar_fn <- function(kt) {
-  # kt has boundary zeros at positions 1 and N
-  # interior curvatures: ki[1] = kappa_1, ki[2] = kappa_2, ...
-  ki <- kt[-c(1, length(kt))]
-  N  <- length(ki)          # number of interior curvaturs = p (number of PCs)
-  
-  # Edge case: p = 1 -> only one component, trivially m* = 1
-  if (N == 1) return(list(mstar=1L, order_used=0L))
-  
-  # First-order: |Delta kappa_m| = |kappa_{m+1} - kappa_m|
-  # boundary zeros make diff at m=1 equal to kappa_1 directly (see paper)
-  # Range m in {1, ..., N-1} but we work on ki so index shift +1 for boundary
-  d1     <- abs(diff(ki))                  # length N-1
-  mstar1 <- which.max(d1) + 1             # +1 for leading boundary zero
-  
-  # Adaptive rule
-  if (mstar1 <= 2 || N < 3) {
-    return(list(mstar=mstar1, order_used=1L))
-  }
-  
-  # Second-order: |Delta^2 kappa_m| — range m in {3,...,N-2} on original index
-  # on ki that is indices 3..N-2 => at least 4 interior points needed (N>=4)
-  if (N < 4) return(list(mstar=mstar1, order_used=1L))
-  d2     <- ki[3:N] - 2*ki[2:(N-1)] + ki[1:(N-2)]   # length N-2
-  # d2[j] corresponds to m = j+2 in interior index -> m = j+2+1 = j+3 in full index
-  mstar2 <- which.max(abs(d2)) + 2 + 1              # +2 offset + 1 boundary zero
-  
-  list(mstar=mstar2, order_used=2L)
+  # Paper-faithful selection rule (manuscript Section 4). Operates directly on
+  # the boundary-extended curvature kt (kt[1] = kt[N] = 0), keeping the boundary
+  # zeros and using NO index offsets. This is the single source of truth shared
+  # with R/selection.R::.mstar_fn (see paper_raw/simulation diagnostic 2026-07-06).
+  N <- length(kt)
+  if (N < 3L || all(!is.finite(kt))) return(list(mstar=1L, order_used=0L))
+
+  # First-order operator: |Delta kappa_m| = |kappa_{m+1} - kappa_m| on full kt.
+  # Boundary zero makes d1[1] = |kappa_1|, detecting a dominant first component.
+  d1 <- abs(diff(kt))                 # length N-1
+  m1 <- which.max(d1)                 # m in 1..N-1
+  if (m1 <= 2L || N < 5L) return(list(mstar=as.integer(m1), order_used=1L))
+
+  # Second-order operator: |Delta^2 kappa_m|, centres m in {3, ..., N-2}.
+  mm <- 3:(N - 2)
+  d2 <- abs(kt[mm + 1] - 2*kt[mm] + kt[mm - 1])
+  list(mstar=as.integer(mm[which.max(d2)]), order_used=2L)
 }
 
 kmo_overall <- function(df) {
